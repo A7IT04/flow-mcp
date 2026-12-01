@@ -33,6 +33,23 @@ something.
 
 ---
 
+## Setup 0: one file does it all
+
+The quickest way, with no assistant needed. Download the file for your computer from the
+[installers](installers) folder and run it:
+
+- **Windows:** double-click `flow-mcp-windows.cmd`. If a blue "Windows protected your PC" box appears, press
+  **More info → Run anyway**.
+- **Mac:** open Terminal and paste `bash ~/Downloads/flow-mcp-mac.command` (macOS blocks double-clicking a
+  downloaded script).
+
+It installs Node.js, Git, Chrome and FFmpeg (plus whisper.cpp on a Mac), puts Flow MCP in your home folder, builds
+it, connects it to the Claude desktop app (and to Claude Code, if installed) without touching your other settings,
+then opens the Chrome window for you to **sign in to Google by hand**. Running it again later updates everything.
+Then quit the Claude app completely, reopen it, and ask: *Check my Flow session.*
+
+---
+
 ## Setup A: let your assistant do it
 
 For Antigravity, Codex or Claude Code. The assistant installs everything, including the helper programs,

@@ -36,6 +36,10 @@ headless or asleep mid-run.
 
 ## Install
 
+**One click:** run the file for your computer from [installers](installers) (`flow-mcp-windows.cmd` or
+`flow-mcp-mac.command`). It installs everything below, connects it to the Claude app and opens the sign-in
+window. See [GETTING-STARTED.md](GETTING-STARTED.md#setup-0-one-file-does-it-all). Or by hand:
+
 ```bash
 git clone https://github.com/GTAI-1/flow-mcp.git
 cd flow-mcp
