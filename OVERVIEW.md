@@ -56,7 +56,7 @@ Mac is the tested platform. Windows support is new and hasn't been tried on a re
 
 ---
 
-## The toolkit: 20 tools
+## The toolkit: 22 tools
 
 ### Getting set up
 

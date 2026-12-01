@@ -1,6 +1,40 @@
 # flow-mcp
 
-> A copy of [GTAI-1/flow-mcp](https://github.com/GTAI-1/flow-mcp), the original project, with one-click installers added.
+**Make AI videos with Google Flow just by talking to Claude.** Characters, key frames, video shots, free
+narration, captions and the final cut, from one conversation or one local control panel.
+
+[العربية](README.ar.md) · [Getting started](GETTING-STARTED.md) · [Plain-English overview](OVERVIEW.md)
+
+> Based on [GTAI-1/flow-mcp](https://github.com/GTAI-1/flow-mcp), the original project. This copy adds
+> one-click installers for Windows and Mac and an Arabic guide.
+
+## Why use it
+
+- **Spend Flow's credits, not API money.** Google's video API bills per second of video. Flow gives every
+  Google account 50 free credits a day (more on a paid plan), and this tool uses those.
+- **Say what you want, in any language.** *"Make a character called Pip, draw three stills of him, then turn
+  them into three 10-second shots."* The assistant drives Flow for you; you never type tool names.
+- **A whole film, not just clips.** Keep a character identical across shots, continue a clip from its exact
+  last frame, record free narration (any length), burn in short-form captions (about 100 languages,
+  Arabic included), and join everything with music into one MP4.
+- **Safe with your credits.** Before every paid shot it reads Flow's own price quote and skips it if it is over
+  your cap (25 credits by default). Stills, narration, captions, editing and re-downloads cost nothing.
+- **Private.** Runs on your own computer in its own Chrome window. No extension, no hosted service, no
+  account to create, and it never types your Google password.
+
+## Quick start
+
+1. **Windows:** download [`installers/flow-mcp-windows.cmd`](installers/flow-mcp-windows.cmd) and double-click
+   it. **Mac:** download [`installers/flow-mcp-mac.command`](installers/flow-mcp-mac.command) and run
+   `bash ~/Downloads/flow-mcp-mac.command` in Terminal.
+2. Sign in to Google **by hand** in the Chrome window it opens, and open or create a Flow project.
+3. Quit and reopen the Claude app, then ask: *"Check my Flow session."*
+
+The full manual install, other apps (Codex, Antigravity, Cursor) and every tool are below.
+
+---
+
+## How it works
 
 Drive **Google Flow** (flow.google.com) from Claude, Codex or any other MCP app, or from a local control
 panel, using Flow's own credits (free with any Google account: 50 a day), not the pay-per-use video API.
@@ -23,7 +57,7 @@ New here? [GETTING-STARTED.md](GETTING-STARTED.md) takes you from nothing to you
 
 | | |
 |---|---|
-| **macOS or Windows 10/11** | Developed and tested on macOS. Windows is supported (Chrome, the Recycle Bin and the panel launcher all have Windows versions), but it hasn't been run on a real PC yet, so please report anything that breaks |
+| **macOS or Windows 10/11** | Developed and tested on macOS. Windows 11: installs, builds and starts with the one-click installer; please report anything that breaks |
 | **Node.js 22 or newer** | `node --version` |
 | **Google Chrome** | Any recent version |
 | **A Google account** | Free. Flow gives every account 50 credits a day; a paid Google AI plan adds more and unlocks 1080p downloads. Developed on a Pro plan |
@@ -201,6 +235,7 @@ agree on what is running. That API listens on 127.0.0.1 only and needs a per-run
 | `flow_retry` | Re-queue failed jobs with the same settings and file names (a failed tile is first retried inside Flow with its own free Retry button: `retries`, default 1) |
 | `flow_assets` | List images and videos already in the Flow project (usable as `asset:<title>`) |
 | `flow_download` | Download existing project media without regenerating. Free, including the 1080p / 2K upscale. A scene comes down as one stitched film. `collection` brings a whole Flow collection down as one ZIP of originals |
+| `flow_new_project` | Create a new, empty Flow project (optionally named) and open it. Free. Characters belong to a project, so make them again in the new one |
 | `flow_trash` | Move an image, video or scene in the Flow project to Flow's Trash, where it can be restored. Exact title only; refuses if two items share it; never deletes permanently |
 | `flow_agent_images` | Fast image batch: hands up to 50 scenes to Flow's own Agent mode, rendered in parallel (20 images in ~204 s), 0 credits. The finished images are gathered into a Flow collection and come down as ONE ZIP of originals, checked against the batch and downloaded again if one is missing; if that step fails, the batch stops and says where the images are, and never downloads them one by one. If Agent mode cannot be used at all, the batch stops with the reason. Each image is matched back to its scene by its stored prompt, so file numbers are right in any finish order. Scenes the agent drops are re-asked of it (up to 2 rounds), then re-run one by one. `references` attaches characters, places and objects once in the agent's composer (like its + button), and `scene_references` says which scenes use which, so a whole story stays on-model; scenes made one by one keep their references |
 | `flow_edit` | Video-to-video edit of a clip already in the project (relight, weather, remove objects). Flow shows no quote first; about 20 credits for a 4 s clip |
@@ -214,6 +249,7 @@ agree on what is running. That API listens on 127.0.0.1 only and needs a per-run
 | `flow_captions` | Burn spoken-word captions into any video, landscape or vertical, in one of five styles, at any height and size, in normal, capital or lowercase letters, in about 100 languages; returns the transcript so a misheard word can be fixed and the call repeated (local whisper.cpp, Chrome and FFmpeg, no credits) |
 | `flow_transcribe` | Hear the words in any video or audio on your computer, with each word's start and end time (local whisper.cpp, free) |
 | `flow_assemble` | Join clips into one MP4 (a project's clips, or any you list, in order) with optional music and voiceover, and separate volume for the clips' own sound. A voiceover can also be built line by line (`voice_lines`), each line cut from a take and placed at its own moment, for narration timed to on-screen titles (local FFmpeg, no credits) |
+| `flow_presenter` | Build an explainer from one recording of a talking presenter (an avatar video, say): full frame with an optional slow zoom, or in a corner circle over another clip, with their sound throughout. Local and free |
 
 **Continuity between shots:** `chain_previous` (this clip starts on the last frame of the previous
 one), `first_frame` + `last_frame` (animate between two stills you chose), `reference_images` (keep a
