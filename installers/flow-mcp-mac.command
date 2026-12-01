@@ -12,7 +12,7 @@ fi
 brew install node git ffmpeg whisper-cpp
 [ -d "/Applications/Google Chrome.app" ] || brew install --cask google-chrome
 cd ~
-if [ -d flow-mcp/.git ]; then git -C flow-mcp pull --ff-only; else git clone https://github.com/GTAI-1/flow-mcp.git; fi
+if [ -d flow-mcp/.git ]; then git -C flow-mcp pull --ff-only; else git clone https://github.com/A7IT04/flow-mcp.git; fi
 cd flow-mcp
 npm install
 npm run build

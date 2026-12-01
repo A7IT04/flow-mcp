@@ -11,7 +11,7 @@ set "PATH=%ProgramFiles%\nodejs;%ProgramFiles%\Git\cmd;%APPDATA%\npm;%PATH%"
 where node >nul 2>nul || (echo Node.js is not visible yet: close this window and run the file again. & pause & exit /b 1)
 where git >nul 2>nul || (echo Git is not visible yet: close this window and run the file again. & pause & exit /b 1)
 cd /d "%USERPROFILE%"
-if exist "flow-mcp\.git" (git -C flow-mcp pull --ff-only) else (git clone https://github.com/GTAI-1/flow-mcp.git)
+if exist "flow-mcp\.git" (git -C flow-mcp pull --ff-only) else (git clone https://github.com/A7IT04/flow-mcp.git)
 if errorlevel 1 goto fail
 cd flow-mcp
 call npm install

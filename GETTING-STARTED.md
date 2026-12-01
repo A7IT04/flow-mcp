@@ -57,7 +57,7 @@ and connects the tool to itself, so there is no separate "connect" step.
 
 **1.** Open your assistant and paste this:
 
-> *Set up Flow MCP from https://github.com/GTAI-1/flow-mcp for me. Install anything it needs that I don't
+> *Set up Flow MCP from https://github.com/A7IT04/flow-mcp for me. Install anything it needs that I don't
 > have yet (Node.js 22 or newer, Google Chrome, FFmpeg and whisper.cpp), put it in my home folder, build
 > it, connect it to yourself, then run `npm run login`.*
 
@@ -124,7 +124,7 @@ cd ~
 ```
 
 ```bash
-git clone https://github.com/GTAI-1/flow-mcp.git
+git clone https://github.com/A7IT04/flow-mcp.git
 ```
 
 ```bash

@@ -1,5 +1,7 @@
 # flow-mcp
 
+> A copy of [GTAI-1/flow-mcp](https://github.com/GTAI-1/flow-mcp), the original project, with one-click installers added.
+
 Drive **Google Flow** (flow.google.com) from Claude, Codex or any other MCP app, or from a local control
 panel, using Flow's own credits (free with any Google account: 50 a day), not the pay-per-use video API.
 
@@ -41,7 +43,7 @@ headless or asleep mid-run.
 window. See [GETTING-STARTED.md](GETTING-STARTED.md#setup-0-one-file-does-it-all). Or by hand:
 
 ```bash
-git clone https://github.com/GTAI-1/flow-mcp.git
+git clone https://github.com/A7IT04/flow-mcp.git
 cd flow-mcp
 npm install
 npm run build
