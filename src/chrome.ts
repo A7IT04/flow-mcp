@@ -64,7 +64,8 @@ async function launchChrome(): Promise<void> {
     { detached: true, stdio: "ignore" },
   );
   child.unref();
-  for (let i = 0; i < 40; i++) {
+  // A cold start on a slower Windows PC (first launch of the day, antivirus scanning the profile) can take over 20 s.
+  for (let i = 0; i < 120; i++) {
     if (await cdpUp()) return;
     await new Promise((r) => setTimeout(r, 500));
   }
